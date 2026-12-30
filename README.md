@@ -2,7 +2,7 @@
 
 Aplicação web para descarregar a memória do tacógrafo para o telemóvel, por Bluetooth. Está em fase de testes e é independente: não se liga ao Odoo nem ao Portal do Motorista.
 
-Funciona no Chrome para Android com tacógrafos inteligentes da versão 2 (VDO DTCO 4.1 e Stoneridge SE5000 Smart 2). Não funciona no iPhone, porque o Safari não dá acesso ao Bluetooth.
+Funciona no Chrome para Android com tacógrafos inteligentes da versão 2 (VDO DTCO 4.1a ou mais recente e Stoneridge SE5000 Smart 2). Não funciona no iPhone, porque o Safari não dá acesso ao Bluetooth.
 
 **Ainda não foi confirmada nenhuma descarga real.** Mantém a recolha habitual e o GloboFleet CC Plus.
 
@@ -13,6 +13,10 @@ A página fica em <https://o-rodas.github.io/orodas-tacografos/>. Cada alteraç�
 Este repositório é público: nunca pôr aqui dados da empresa, dos motoristas ou das viaturas, nem palavras-passe.
 
 A página não guarda nem envia dados. O ficheiro `.DDD` fica só no telemóvel.
+
+## Experimentar sem tacógrafo
+
+Na página, **Experimentar sem tacógrafo** corre uma descarga com um tacógrafo simulado, com ou sem avarias. Funciona em qualquer computador ou telemóvel. Só mostra o percurso: não prova que a ligação a um tacógrafo real funciona.
 
 ## Primeiro teste
 
@@ -41,7 +45,8 @@ O tacógrafo regista cada descarga, mesmo de teste. A data da última recolha co
 | `web/protocolo.js` | Créditos, pacotes, pedidos e montagem do `.DDD` |
 | `web/radio.js` | Ligação Bluetooth do navegador |
 | `web/app.js`, `web/index.html`, `web/estilo.css` | Página |
-| `testes/` | Tacógrafo simulado e testes |
+| `web/simulador.js` | Tacógrafo simulado, usado na página e nos testes |
+| `testes/` | Testes automáticos |
 
 ```bash
 node --test testes/*.test.cjs

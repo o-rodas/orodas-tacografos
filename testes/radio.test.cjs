@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const T = globalThis.Tacografo = require('../web/protocolo.js');
 const { RadioWeb } = require('../web/radio.js');
-const { Simulador } = require('./simulador.cjs');
+const { Simulador } = require('../web/simulador.js');
 
 const PERIODO = { primeiro: '2026-09-01', ultimo: '2026-09-02' };
 const TEMPOS = { entreMensagens: 0, primeirosCreditos: 10 };

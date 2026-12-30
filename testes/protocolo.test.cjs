@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const T = require('../web/protocolo.js');
-const { Simulador, lista } = require('./simulador.cjs');
+const { Simulador, lista } = require('../web/simulador.js');
 const { bytes: B, juntar } = T;
 
 const PERIODO = { primeiro: '2026-09-01', ultimo: '2026-09-03' };

@@ -11,13 +11,14 @@
   <link rel="stylesheet" href="estilo.css">
   <script defer src="protocolo.js"></script>
   <script defer src="radio.js"></script>
+  <script defer src="simulador.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
   <header><div class="coluna linha"><strong class="marca">O Rodas</strong><span class="etiqueta" id="estado" role="status">Por ligar</span></div></header>
   <main class="coluna">
     <h1>Descarga do tacógrafo</h1>
-    <p>Passa a memória do tacógrafo para o telemóvel, por Bluetooth. Funciona nos tacógrafos inteligentes da versão 2: VDO DTCO 4.1 e Stoneridge SE5000 Smart 2.</p>
+    <p>Passa a memória do tacógrafo para o telemóvel, por Bluetooth. Funciona nos tacógrafos inteligentes da versão 2: VDO DTCO 4.1a ou mais recente e Stoneridge SE5000 Smart 2.</p>
     <section id="alerta" class="cartao erro" role="alert" hidden></section>
 
     <section class="cartao">
@@ -51,9 +52,24 @@
       <p class="aviso nota">O tacógrafo regista esta descarga como a última. Se for só um teste, não contes com ela para o prazo legal e mantém a recolha habitual.</p>
       <button id="descarregar" type="button" disabled>Descarregar</button>
       <button id="interromper" type="button" class="secundario" hidden>Interromper</button>
+      <details>
+        <summary>Experimentar sem tacógrafo</summary>
+        <p>Mostra como corre uma descarga, com um tacógrafo simulado. Não usa o Bluetooth e o ficheiro não tem dados verdadeiros.</p>
+        <label>O que acontece
+          <select id="cenario">
+            <option value="">Corre tudo bem</option>
+            <option value="diaVazio">Um dia sem registos (escolhe um período com o dia 2)</option>
+            <option value="quebra">A ligação cai a meio</option>
+            <option value="indicacoes">O telemóvel não está emparelhado</option>
+            <option value="recusa">O tacógrafo recusa a descarga</option>
+          </select>
+        </label>
+        <button id="simular" type="button" class="secundario">Simular uma descarga</button>
+      </details>
     </section>
 
     <section id="resultado" class="cartao" hidden>
+      <p id="simulado" class="aviso nota" hidden>Simulação: isto não é um tacógrafo verdadeiro.</p>
       <h2 id="etapa" aria-live="polite"></h2>
       <progress id="progresso" max="1" value="0" aria-label="Progresso da descarga"></progress>
       <p id="contadores"></p>
