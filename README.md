@@ -8,10 +8,9 @@ Funciona no Chrome para Android com tacógrafos inteligentes da versão 2 (VDO D
 
 ## Publicar
 
-A página tem de estar em HTTPS. O Netlify lê o `netlify.toml` e publica a pasta `web`:
+A página fica em <https://o-rodas.github.io/orodas-tacografos/>. Cada alteração no ramo `main` é testada e, se passar, publicada pelo GitHub Pages (**Settings › Pages › Source: GitHub Actions**).
 
-- **Ligado ao GitHub:** Add new site › Import an existing project › escolher este repositório. Publica sozinho em cada alteração.
-- **À mão:** arrastar a pasta `web` para <https://app.netlify.com/drop>.
+Este repositório é público: nunca pôr aqui dados da empresa, dos motoristas ou das viaturas, nem palavras-passe.
 
 A página não guarda nem envia dados. O ficheiro `.DDD` fica só no telemóvel.
 
