@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#231f20">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="robots" content="noindex">
+  <title>Descarga do tacógrafo | O Rodas</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="protocolo.js"></script>
+  <script defer src="radio.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><div class="coluna linha"><strong class="marca">O Rodas</strong><span class="etiqueta" id="estado" role="status">Por ligar</span></div></header>
+  <main class="coluna">
+    <h1>Descarga do tacógrafo</h1>
+    <p>Passa a memória do tacógrafo para o telemóvel, por Bluetooth. Funciona nos tacógrafos inteligentes da versão 2: VDO DTCO 4.1 e Stoneridge SE5000 Smart 2.</p>
+    <section id="alerta" class="cartao erro" role="alert" hidden></section>
+
+    <section class="cartao">
+      <h2>1. Preparar</h2>
+      <ol>
+        <li>Estaciona a viatura e deixa a ignição ligada.</li>
+        <li>Insere o cartão de empresa e espera que o tacógrafo o reconheça. Não o retires até ao fim.</li>
+        <li>Tira o que estiver ligado à porta frontal do tacógrafo.</li>
+        <li>Emparelha o telemóvel, só da primeira vez.</li>
+      </ol>
+      <details>
+        <summary>Emparelhar um VDO DTCO</summary>
+        <p>No tacógrafo, abre o menu da ranhura do cartão de empresa (1 ou 2) e escolhe Bluetooth e Emparelhar. Escolhe DTCO no telemóvel e confirma nos dois que o código de seis dígitos é igual.</p>
+        <p>Se o telemóvel já esteve ligado com um cartão de motorista, esquece primeiro esse DTCO nas definições de Bluetooth. O nome do telemóvel não deve ter mais de 14 carateres.</p>
+      </details>
+      <details>
+        <summary>Emparelhar um Stoneridge SE5000</summary>
+        <p>No tacógrafo, escolhe Definições, Bluetooth, Emparelhar e Sim. Tens cinco minutos para escolher SE5000 no telemóvel e confirmar nos dois que o código de seis dígitos é igual.</p>
+      </details>
+      <label class="opcao"><input id="confirmo" type="checkbox"> O cartão de empresa está inserido e o telemóvel está emparelhado</label>
+    </section>
+
+    <section class="cartao">
+      <h2>2. Escolher os dias</h2>
+      <div class="datas">
+        <label>De <input id="primeiro" type="date" required></label>
+        <label>Até <input id="ultimo" type="date" required></label>
+      </div>
+      <p id="periodo" aria-live="polite"></p>
+      <label class="opcao"><input id="velocidade" type="checkbox"> Incluir a velocidade detalhada (demora mais)</label>
+      <p class="aviso nota">O tacógrafo regista esta descarga como a última. Se for só um teste, não contes com ela para o prazo legal e mantém a recolha habitual.</p>
+      <button id="descarregar" type="button" disabled>Descarregar</button>
+      <button id="interromper" type="button" class="secundario" hidden>Interromper</button>
+    </section>
+
+    <section id="resultado" class="cartao" hidden>
+      <h2 id="etapa" aria-live="polite"></h2>
+      <progress id="progresso" max="1" value="0" aria-label="Progresso da descarga"></progress>
+      <p id="contadores"></p>
+      <p id="nota" class="texto" aria-live="polite"></p>
+      <button id="guardar" type="button" hidden>Guardar o ficheiro .DDD</button>
+      <button id="diagnostico" type="button" class="secundario">Guardar o diagnóstico</button>
+      <details><summary>Histórico da ligação</summary><ol id="registo"></ol></details>
+    </section>
+
+    <footer>Os dados do tacógrafo são dados pessoais dos motoristas. Guarda o ficheiro só em equipamentos da O Rodas. Versão <span id="versao"></span></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,6 @@
+*.ddd
+*.DDD
+*.esm
+*.ESM
+diagnostico_*.json
+.netlify/

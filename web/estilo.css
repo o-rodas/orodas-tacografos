@@ -1,0 +1,40 @@
+:root {
+  --amarelo: #ffd400;
+  --escuro: #231f20;
+  --borda: #e8e8e8;
+  --fundo: #f4f4f4;
+  --secundario: #5f5b5c;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: var(--escuro); background: var(--fundo); font: 16px/1.5 'Open Sans', system-ui, sans-serif; }
+.coluna { width: min(100% - 32px, 480px); margin: auto; }
+.linha { display: flex; align-items: center; justify-content: space-between; }
+header { background: var(--escuro); color: #fff; padding: 12px 0; border-bottom: 4px solid var(--amarelo); }
+.marca { font-size: 20px; font-weight: 800; }
+h1 { font-size: 26px; line-height: 1.2; margin: 24px 0 8px; }
+h2 { font-size: 18px; margin: 0 0 12px; }
+p, footer, ol { color: var(--secundario); margin: 0 0 12px; }
+ol { padding-left: 22px; }
+.texto { color: var(--escuro); }
+.nota { font-size: 14px; }
+.cartao { background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 16px; margin: 16px 0; overflow-wrap: anywhere; scroll-margin: 12px; }
+.etiqueta { font-size: 14px; font-weight: 700; padding: 4px 12px; border-radius: 20px; background: var(--borda); color: var(--escuro); }
+.certo { background: #e8f5ec; color: #166534; }
+.aviso { background: #fff3e0; color: #b45309; }
+.erro { background: #fdecec; color: #9b1c1c; }
+p.aviso { padding: 12px; border-radius: 8px; }
+details { border-top: 1px solid var(--borda); }
+summary { cursor: pointer; padding: 12px 0; font-weight: 700; font-size: 15px; }
+label { font-weight: 600; font-size: 15px; }
+.opcao { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; font-weight: 400; cursor: pointer; }
+input[type=checkbox] { width: 22px; height: 22px; flex-shrink: 0; margin: 0; accent-color: var(--escuro); }
+.datas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+input[type=date], button { width: 100%; min-height: 48px; margin: 4px 0; padding: 10px; font: inherit; color: inherit; background: #fff; border: 1px solid #a8a4a5; border-radius: 10px; }
+button { background: var(--amarelo); border: 0; font-weight: 700; cursor: pointer; }
+button.secundario { background: #fff; border: 1px solid var(--escuro); }
+button:disabled { background: var(--borda); color: var(--secundario); cursor: default; }
+:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+progress { width: 100%; height: 12px; accent-color: #166534; }
+#registo { font-size: 13px; }
+footer { font-size: 13px; padding: 4px 0 32px; }
