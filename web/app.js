@@ -1,6 +1,6 @@
 'use strict';
 
-const VERSAO = '0.8.0';
+const VERSAO = '0.8.1';
 const $ = id => document.getElementById(id);
 const suportado = Boolean(window.isSecureContext && navigator.bluetooth);
 const agora = () => new Date().toISOString();

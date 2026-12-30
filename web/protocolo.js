@@ -362,16 +362,20 @@ const Tacografo = (() => {
       }
     }
 
-    /** O bloco 00 só existe na versão 2; as anteriores recusam-no. */
+    /**
+     * O bloco 00 só existe na versão 2; as anteriores recusam-no. Não vai para o ficheiro: não é assinado, só diz a versão,
+     * e há programas que não abrem um ficheiro que comece por 76 00 (GloboFleet CC Plus 2.14.2).
+     */
     async versaoDoTacografo() {
       try {
         const conteudo = await this.transferir(0x00);
         exigir(conteudo.length === 2, 'O tacógrafo não indicou a versão.');
-        return { versao: 2, bloco: juntar([bytes(0x76, 0x00), conteudo]) };
+        this.registar(`Tacógrafo da geração 2, versão 2 (interface ${hex(conteudo[0])} ${hex(conteudo[1])})`);
+        return 2;
       } catch (erro) {
         if (![0x10, 0x11, 0x12, 0x31].includes(erro.codigo)) throw erro;
         this.registar('Tacógrafo da geração 2, versão 1');
-        return { versao: 1, bloco: null };
+        return 1;
       }
     }
 
@@ -393,9 +397,7 @@ const Tacografo = (() => {
         await this.pedir([SID.DIAGNOSTICO, 0x81], [0x50, 0x81]);
         await this.pedir([SID.PEDIR_MEMORIA, 0, 0, 0, 0, 0, 0xff, 0xff, 0xff, 0xff], [0x75, 0x00, 0xff]);
 
-        const { versao, bloco } = await this.versaoDoTacografo();
-        if (bloco) blocos.push(bloco);
-        const trtp = BLOCOS[versao];
+        const trtp = BLOCOS[await this.versaoDoTacografo()];
         const plano = [
           { trtp: trtp.resumo, nome: 'Resumo e certificados' }, // DDP_054: obrigatório, traz os certificados
           ...lista.map(dia => ({ trtp: trtp.atividades, nome: `Atividades de ${data(dia)}`, dia })),

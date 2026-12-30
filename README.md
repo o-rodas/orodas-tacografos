@@ -16,7 +16,7 @@ A página não guarda nem envia dados. O ficheiro `.DDD` fica só no telemóvel.
 
 ## Experimentar sem tacógrafo
 
-Na página, **Experimentar sem tacógrafo** corre uma descarga com um tacógrafo simulado, com ou sem avarias. Funciona em qualquer computador ou telemóvel. Só mostra o percurso: não prova que a ligação a um tacógrafo real funciona.
+Na página, **Experimentar sem tacógrafo** corre uma descarga com um tacógrafo simulado, com ou sem avarias. Funciona em qualquer computador ou telemóvel. O ficheiro tem a estrutura de um verdadeiro, com um motorista e uma viatura inventados e assinaturas inválidas: serve para ver se outros programas aceitam o formato. Não prova que a ligação a um tacógrafo real funciona.
 
 ## Primeiro teste
 

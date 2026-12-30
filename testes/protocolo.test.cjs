@@ -34,8 +34,9 @@ for (const [nome, opcoes] of Object.entries({
     const { tacografo, sessao } = preparar(opcoes);
     const resultado = await sessao.descarregar({ ...PERIODO, velocidade: true });
     assert.equal(resultado.completa, true);
-    assert.deepEqual(resultado.dados, juntar([B(0x76, 0, 2, 2), ...tacografo.esperado]));
+    assert.deepEqual(resultado.dados, juntar(tacografo.esperado));
     assert.deepEqual(tacografo.pedidos.filter(p => p.startsWith('36')).map(p => p.slice(2, 4)), ['00', '31', '32', '32', '32', '33', '24', '35']);
+    assert.deepEqual([...resultado.dados.slice(0, 2)], [0x76, 0x31], 'o ficheiro começa pelo resumo');
     assert(tacografo.fechado);
     assert.equal(tacografo.ligacoes, 1 + (opcoes.falhas || 0));
   });
@@ -61,7 +62,7 @@ test('se a ligação cair a meio, ficam os blocos já recebidos', async () => {
   const resultado = await sessao.descarregar(PERIODO);
   assert.equal(resultado.completa, false);
   assert.match(resultado.erro.message, /perdida/);
-  assert.deepEqual(resultado.dados, juntar([B(0x76, 0, 2, 2), ...tacografo.esperado]));
+  assert.deepEqual(resultado.dados, juntar(tacografo.esperado));
   assert.equal(tacografo.ligacoes, 1, 'depois de começar não se repete sozinha');
 });
 
